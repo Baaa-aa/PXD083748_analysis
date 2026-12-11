@@ -1,0 +1,33 @@
+---
+title: "Proteomická analýza – E. coli + baicalin"
+author: "Barbora Čurdová"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  warning: false
+---
+
+## Setup
+
+```{r}
+library(arrow)
+library(dplyr)
+library(ggplot2)
+library(limma)
+library(gprofiler2)
+
+set.seed(73)
+```
+
+## Loading the data
+
+```{r}
+report <- read_parquet("data/ecoli_baicalin.parquet")
+dim(report)
+colnames(report)
+
+samples <- read.delim("data/vzorky.tsv")
+samples
+```

@@ -1,0 +1,646 @@
+
+DIA-NN 2.7.0 Academia  (Data-Independent Acquisition by Neural Networks)
+Compiled on Sep 15 2026 21:29:05
+Current date and time: Fri Nov 27 12:28:11 2026
+CPU: GenuineIntel 12th Gen Intel(R) Core(TM) i7-12700
+SIMD instructions: AVX AVX2 FMA SSE4.1 SSE4.2 
+Logical CPU cores: 20
+26Gb out of 31Gb RAM is free
+diann.exe --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A1.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A2.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A3.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A4.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C1.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C2.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C3.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C4.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E1.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E2.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E3.raw --f D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E4.raw --lib D:\tims_data\!_predicted_libraries_!\ecoli_kont.predicted.speclib --threads 20 --verbose 1 --out D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.parquet --qvalue 0.05 --matrices --out-lib D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-lib.parquet --gen-spec-lib --reannotate --fasta D:\FASTA\261125_ecoli_kont.fasta --min-pep-len 7 --max-pep-len 30 --min-pr-mz 300 --max-pr-mz 1200 --min-pr-charge 2 --max-pr-charge 4 --min-fr-mz 100 --max-fr-mz 1700 --cut K*,R* --missed-cleavages 1 --unimod4 --var-mods 2 --var-mod UniMod:35,15.994915,M --mass-acc 15 --mass-acc-ms1 15 --peptidoforms --reanalyse --rt-profiling 
+
+Thread number set to 20
+Output will be filtered at 0.05 FDR
+Precursor/protein x samples expression level matrices will be saved along with the main report
+A spectral library will be generated
+Library precursors will be reannotated using the FASTA database
+Min peptide length set to 7
+Max peptide length set to 30
+Min precursor m/z set to 300
+Max precursor m/z set to 1200
+Min precursor charge set to 2
+Max precursor charge set to 4
+Min fragment m/z set to 100
+Max fragment m/z set to 1700
+In silico digest will involve cuts at K*,R*
+Maximum number of missed cleavages set to 1
+Cysteine carbamidomethylation enabled as a fixed modification
+Maximum number of variable modifications set to 2
+Modification UniMod:35 with mass delta 15.9949 at M will be considered as variable
+Peptidoform scoring enabled
+MBR enabled; .quant files will only be saved to disk during the first pass
+The spectral library (if generated) will retain the original spectra but will include empirically-aligned RTs
+Mass accuracy will be fixed to 1.5e-05 (MS2) and 1.5e-05 (MS1)
+The following variable modifications will be localised: UniMod:35 
+
+12 files will be processed
+[0:00] Loading spectral library D:\tims_data\!_predicted_libraries_!\ecoli_kont.predicted.speclib
+[0:00] Library annotated with sequence database(s): C:\data\fasta\261125_ecoli_kont.fasta
+[0:00] Spectral library loaded: 4638 protein isoforms, 5097 protein groups and 591924 precursors in 244076 elution groups (targets and decoys).
+[0:00] Loading FASTA D:\FASTA\261125_ecoli_kont.fasta
+[0:01] Reannotating library precursors with information from the FASTA database
+[0:01] Finding proteotypic peptides (assuming that the list of UniProt ids provided for each peptide is complete)
+[0:01] 591924 precursors generated
+[0:01] Protein names missing for some isoforms
+[0:01] Gene names missing for some isoforms
+[0:01] Library contains 4391 proteins, and 4391 genes
+[0:02] Initialising library
+
+First pass: generating a spectral library from DIA data
+
+[0:03] File #1/12
+[0:03] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A1.raw
+WARNING: the MS1 mass accuracy setting (15 ppm) deviates significantly from the value recommended (4 ppm) for the Orbitrap resolution of this run (240000)
+[0:42] Pre-processing...
+[0:42] 874 MS1 and 87934 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[0:42] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[0:44] RT window set to 0.603371
+[0:44] Peak width: 2.372
+[0:44] Scan window radius set to 5
+[0:44] Recommended MS1 mass accuracy setting: 2.8 ppm
+[0:46] Searching decoys
+[0:53] Main search
+[1:10] Removing low confidence identifications
+[1:23] Removing interfering precursors
+[1:29] Training neural networks on 91261 target and 85302 decoy PSMs
+[2:20] Training neural networks on 91261 target and 84600 decoy PSMs
+[3:11] Precursors at 1% peptidoform FDR: 42269
+[3:11] Number of IDs at 0.01 FDR: 43493
+[3:11] Calculating protein q-values
+[3:11] Number of genes identified at 1% FDR: 2994 (precursor-level), 2874 (protein-level) (inference performed using proteotypic peptides only)
+[3:11] Quantification
+[3:12] Precursors with scored PTMs at 1% FDR: 3367 out of 3655 considered
+[3:12] Precursors with all scored PTM sites unoccupied at 1% FDR: 38902
+[3:12] Precursors with PTMs localised (when required) with > 90% confidence: 3172 out of 3367
+[3:12] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A1.raw.quant
+
+[3:12] File #2/12
+[3:12] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A2.raw
+[3:46] Pre-processing...
+[3:46] 874 MS1 and 87936 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[3:46] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[3:48] RT window set to 0.612957
+[3:48] Recommended MS1 mass accuracy setting: 2.8 ppm
+[3:50] Searching decoys
+[3:57] Main search
+[4:14] Removing low confidence identifications
+[4:28] Removing interfering precursors
+[4:33] Training neural networks on 91315 target and 86188 decoy PSMs
+[5:26] Training neural networks on 91315 target and 85136 decoy PSMs
+[6:17] Precursors at 1% peptidoform FDR: 41884
+[6:17] Number of IDs at 0.01 FDR: 43013
+[6:17] Calculating protein q-values
+[6:17] Number of genes identified at 1% FDR: 2954 (precursor-level), 2829 (protein-level) (inference performed using proteotypic peptides only)
+[6:17] Quantification
+[6:18] Precursors with scored PTMs at 1% FDR: 3915 out of 4198 considered
+[6:18] Precursors with all scored PTM sites unoccupied at 1% FDR: 37969
+[6:18] Precursors with PTMs localised (when required) with > 90% confidence: 3675 out of 3915
+[6:18] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A2.raw.quant
+
+[6:18] File #3/12
+[6:18] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A3.raw
+[6:54] Pre-processing...
+[6:54] 874 MS1 and 87933 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[6:54] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[6:56] RT window set to 0.631231
+[6:56] Recommended MS1 mass accuracy setting: 3.2 ppm
+[6:58] Searching decoys
+[7:05] Main search
+[7:24] Removing low confidence identifications
+[7:37] Removing interfering precursors
+[7:42] Training neural networks on 92374 target and 87099 decoy PSMs
+[8:36] Training neural networks on 92374 target and 86581 decoy PSMs
+[9:28] Precursors at 1% peptidoform FDR: 42684
+[9:29] Number of IDs at 0.01 FDR: 43617
+[9:29] Calculating protein q-values
+[9:29] Number of genes identified at 1% FDR: 2979 (precursor-level), 2873 (protein-level) (inference performed using proteotypic peptides only)
+[9:29] Quantification
+[9:29] Precursors with scored PTMs at 1% FDR: 3792 out of 4024 considered
+[9:29] Precursors with all scored PTM sites unoccupied at 1% FDR: 38892
+[9:29] Precursors with PTMs localised (when required) with > 90% confidence: 3570 out of 3792
+[9:30] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A3.raw.quant
+
+[9:30] File #4/12
+[9:30] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A4.raw
+[10:03] Pre-processing...
+[10:04] 875 MS1 and 87862 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[10:04] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[10:05] RT window set to 0.620227
+[10:05] Recommended MS1 mass accuracy setting: 3.1 ppm
+[10:07] Searching decoys
+[10:14] Main search
+[10:29] Removing low confidence identifications
+[10:42] Removing interfering precursors
+[10:46] Training neural networks on 85645 target and 78786 decoy PSMs
+[11:34] Training neural networks on 85645 target and 78433 decoy PSMs
+[12:21] Precursors at 1% peptidoform FDR: 41216
+[12:21] Number of IDs at 0.01 FDR: 42397
+[12:21] Calculating protein q-values
+[12:21] Number of genes identified at 1% FDR: 2913 (precursor-level), 2805 (protein-level) (inference performed using proteotypic peptides only)
+[12:21] Quantification
+[12:22] Precursors with scored PTMs at 1% FDR: 3913 out of 4255 considered
+[12:22] Precursors with all scored PTM sites unoccupied at 1% FDR: 37303
+[12:22] Precursors with PTMs localised (when required) with > 90% confidence: 3716 out of 3913
+[12:22] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A4.raw.quant
+
+[12:22] File #5/12
+[12:22] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C1.raw
+[13:00] Pre-processing...
+[13:01] 874 MS1 and 87951 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[13:01] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[13:02] RT window set to 0.601593
+[13:02] Recommended MS1 mass accuracy setting: 2.8 ppm
+[13:04] Searching decoys
+[13:11] Main search
+[13:29] Removing low confidence identifications
+[13:43] Removing interfering precursors
+[13:48] Training neural networks on 90557 target and 84555 decoy PSMs
+[14:39] Training neural networks on 90557 target and 83712 decoy PSMs
+[15:30] Precursors at 1% peptidoform FDR: 42315
+[15:30] Number of IDs at 0.01 FDR: 43428
+[15:30] Calculating protein q-values
+[15:30] Number of genes identified at 1% FDR: 2953 (precursor-level), 2834 (protein-level) (inference performed using proteotypic peptides only)
+[15:30] Quantification
+[15:31] Precursors with scored PTMs at 1% FDR: 2778 out of 3019 considered
+[15:31] Precursors with all scored PTM sites unoccupied at 1% FDR: 39537
+[15:31] Precursors with PTMs localised (when required) with > 90% confidence: 2615 out of 2778
+[15:31] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C1.raw.quant
+
+[15:31] File #6/12
+[15:31] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C2.raw
+[16:08] Pre-processing...
+[16:09] 874 MS1 and 87957 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[16:09] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[16:11] RT window set to 0.634127
+[16:11] Recommended MS1 mass accuracy setting: 2.9 ppm
+[16:13] Searching decoys
+[16:20] Main search
+[16:39] Removing low confidence identifications
+[16:52] Removing interfering precursors
+[16:58] Training neural networks on 92554 target and 87571 decoy PSMs
+[17:52] Training neural networks on 92554 target and 87051 decoy PSMs
+[18:45] Precursors at 1% peptidoform FDR: 43326
+[18:45] Number of IDs at 0.01 FDR: 44505
+[18:45] Calculating protein q-values
+[18:45] Number of genes identified at 1% FDR: 2952 (precursor-level), 2807 (protein-level) (inference performed using proteotypic peptides only)
+[18:45] Quantification
+[18:45] Precursors with scored PTMs at 1% FDR: 3998 out of 4285 considered
+[18:45] Precursors with all scored PTM sites unoccupied at 1% FDR: 39328
+[18:45] Precursors with PTMs localised (when required) with > 90% confidence: 3780 out of 3998
+[18:46] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C2.raw.quant
+
+[18:46] File #7/12
+[18:46] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C3.raw
+[19:24] Pre-processing...
+[19:24] 874 MS1 and 87956 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[19:25] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[19:26] RT window set to 0.627613
+[19:26] Recommended MS1 mass accuracy setting: 2.9 ppm
+[19:28] Searching decoys
+[19:35] Main search
+[19:54] Removing low confidence identifications
+[20:08] Removing interfering precursors
+[20:13] Training neural networks on 91261 target and 85237 decoy PSMs
+[21:06] Training neural networks on 91261 target and 84695 decoy PSMs
+[21:57] Precursors at 1% peptidoform FDR: 42822
+[21:58] Number of IDs at 0.01 FDR: 43854
+[21:58] Calculating protein q-values
+[21:58] Number of genes identified at 1% FDR: 2980 (precursor-level), 2871 (protein-level) (inference performed using proteotypic peptides only)
+[21:58] Quantification
+[21:58] Precursors with scored PTMs at 1% FDR: 2925 out of 3160 considered
+[21:58] Precursors with all scored PTM sites unoccupied at 1% FDR: 39897
+[21:58] Precursors with PTMs localised (when required) with > 90% confidence: 2743 out of 2925
+[21:59] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C3.raw.quant
+
+[21:59] File #8/12
+[21:59] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C4.raw
+[22:34] Pre-processing...
+[22:34] 874 MS1 and 87933 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[22:35] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[22:36] RT window set to 0.652884
+[22:36] Recommended MS1 mass accuracy setting: 2.7 ppm
+[22:38] Searching decoys
+[22:45] Main search
+[23:03] Removing low confidence identifications
+[23:15] Removing interfering precursors
+[23:20] Training neural networks on 88448 target and 82597 decoy PSMs
+[24:12] Training neural networks on 88448 target and 81981 decoy PSMs
+[25:01] Precursors at 1% peptidoform FDR: 41364
+[25:01] Number of IDs at 0.01 FDR: 42298
+[25:01] Calculating protein q-values
+[25:01] Number of genes identified at 1% FDR: 2901 (precursor-level), 2777 (protein-level) (inference performed using proteotypic peptides only)
+[25:01] Quantification
+[25:02] Precursors with scored PTMs at 1% FDR: 3730 out of 3948 considered
+[25:02] Precursors with all scored PTM sites unoccupied at 1% FDR: 37634
+[25:02] Precursors with PTMs localised (when required) with > 90% confidence: 3524 out of 3730
+[25:02] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C4.raw.quant
+
+[25:02] File #9/12
+[25:02] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E1.raw
+[25:36] Pre-processing...
+[25:36] 874 MS1 and 87962 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[25:36] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[25:38] RT window set to 0.65536
+[25:38] Recommended MS1 mass accuracy setting: 2.8 ppm
+[25:40] Searching decoys
+[25:48] Main search
+[26:07] Removing low confidence identifications
+[26:21] Removing interfering precursors
+[26:26] Training neural networks on 91686 target and 86065 decoy PSMs
+[27:19] Training neural networks on 91686 target and 85554 decoy PSMs
+[28:11] Precursors at 1% peptidoform FDR: 42060
+[28:11] Number of IDs at 0.01 FDR: 43152
+[28:11] Calculating protein q-values
+[28:11] Number of genes identified at 1% FDR: 2931 (precursor-level), 2782 (protein-level) (inference performed using proteotypic peptides only)
+[28:11] Quantification
+[28:12] Precursors with scored PTMs at 1% FDR: 3321 out of 3517 considered
+[28:12] Precursors with all scored PTM sites unoccupied at 1% FDR: 38739
+[28:12] Precursors with PTMs localised (when required) with > 90% confidence: 3149 out of 3321
+[28:12] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E1.raw.quant
+
+[28:12] File #10/12
+[28:12] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E2.raw
+[28:46] Pre-processing...
+[28:47] 874 MS1 and 87943 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[28:47] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[28:49] RT window set to 0.636622
+[28:49] Recommended MS1 mass accuracy setting: 3 ppm
+[28:51] Searching decoys
+[28:58] Main search
+[29:16] Removing low confidence identifications
+[29:29] Removing interfering precursors
+[29:34] Training neural networks on 89550 target and 83578 decoy PSMs
+[30:25] Training neural networks on 89550 target and 83102 decoy PSMs
+[31:16] Precursors at 1% peptidoform FDR: 41298
+[31:16] Number of IDs at 0.01 FDR: 42464
+[31:16] Calculating protein q-values
+[31:16] Number of genes identified at 1% FDR: 2904 (precursor-level), 2762 (protein-level) (inference performed using proteotypic peptides only)
+[31:16] Quantification
+[31:17] Precursors with scored PTMs at 1% FDR: 2982 out of 3260 considered
+[31:17] Precursors with all scored PTM sites unoccupied at 1% FDR: 38316
+[31:17] Precursors with PTMs localised (when required) with > 90% confidence: 2829 out of 2982
+[31:17] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E2.raw.quant
+
+[31:18] File #11/12
+[31:18] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E3.raw
+[31:53] Pre-processing...
+[31:54] 874 MS1 and 87920 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[31:54] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[31:55] RT window set to 0.588693
+[31:55] Recommended MS1 mass accuracy setting: 3.1 ppm
+[31:57] Searching decoys
+[32:03] Main search
+[32:19] Removing low confidence identifications
+[32:32] Removing interfering precursors
+[32:36] Training neural networks on 87503 target and 79921 decoy PSMs
+[33:26] Training neural networks on 87503 target and 79412 decoy PSMs
+[34:14] Precursors at 1% peptidoform FDR: 40921
+[34:14] Number of IDs at 0.01 FDR: 41858
+[34:14] Calculating protein q-values
+[34:14] Number of genes identified at 1% FDR: 2910 (precursor-level), 2780 (protein-level) (inference performed using proteotypic peptides only)
+[34:14] Quantification
+[34:15] Precursors with scored PTMs at 1% FDR: 3408 out of 3630 considered
+[34:15] Precursors with all scored PTM sites unoccupied at 1% FDR: 37513
+[34:15] Precursors with PTMs localised (when required) with > 90% confidence: 3233 out of 3408
+[34:15] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E3.raw.quant
+
+[34:15] File #12/12
+[34:15] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E4.raw
+[34:48] Pre-processing...
+[34:49] 874 MS1 and 87928 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 455200 precursors in range
+[34:49] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[34:51] RT window set to 0.613673
+[34:51] Recommended MS1 mass accuracy setting: 3 ppm
+[34:52] Searching decoys
+[34:59] Main search
+[35:17] Removing low confidence identifications
+[35:31] Removing interfering precursors
+[35:36] Training neural networks on 90246 target and 84943 decoy PSMs
+[36:28] Training neural networks on 90246 target and 84135 decoy PSMs
+[37:19] Precursors at 1% peptidoform FDR: 41121
+[37:20] Number of IDs at 0.01 FDR: 42243
+[37:20] Calculating protein q-values
+[37:20] Number of genes identified at 1% FDR: 2925 (precursor-level), 2799 (protein-level) (inference performed using proteotypic peptides only)
+[37:20] Quantification
+[37:20] Precursors with scored PTMs at 1% FDR: 3528 out of 3744 considered
+[37:20] Precursors with all scored PTM sites unoccupied at 1% FDR: 37593
+[37:20] Precursors with PTMs localised (when required) with > 90% confidence: 3328 out of 3528
+[37:21] Quantification information saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E4.raw.quant
+
+[37:21] Cross-run analysis
+[37:21] Reading quantification information: 12 files
+[37:24] Target precursors at 1% global q-value: 51670
+[37:24] Quantifying peptides
+[37:40] Assembling protein groups
+[37:40] Quantifying proteins
+[37:40] Calculating q-values for protein and gene groups
+[37:41] Calculating global q-values for protein and gene groups
+[37:41] Protein groups with global q-value <= 0.01: 3038
+[37:43] Compressed report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-first-pass.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[37:43] Site report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-first-pass.site_report.parquet
+[37:43] Saving precursor levels matrix
+[37:43] Precursor levels matrix (1% precursor and protein group FDR) saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-first-pass.pr_matrix.tsv.
+[37:43] Manifest saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-first-pass.manifest.txt
+[37:43] Stats report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-first-pass.stats.tsv
+[37:43] Generating spectral library:
+[37:44] 58412 target and 4443 decoy precursors saved
+[37:44] Spectral library saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-lib.parquet
+
+[37:44] Loading spectral library D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-lib.parquet
+[37:45] Spectral library loaded: 3975 protein isoforms, 3955 protein groups and 62855 precursors in 50162 elution groups (targets and decoys).
+[37:45] Loading protein annotations from FASTA D:\FASTA\261125_ecoli_kont.fasta
+[37:45] Annotating library proteins with information from the FASTA database
+[37:45] Protein names missing for some isoforms
+[37:45] Gene names missing for some isoforms
+[37:45] Library contains 3778 proteins, and 3778 genes
+[37:45] Initialising library
+[37:45] Saving the library to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin-lib.parquet.skyline.speclib
+
+
+Second pass: using the newly created spectral library to reanalyse the data
+
+[37:45] File #1/12
+[37:45] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A1.raw
+[38:21] Pre-processing...
+[38:21] 874 MS1 and 87934 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[38:21] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[38:22] RT window set to 0.152262
+[38:22] Recommended MS1 mass accuracy setting: 3 ppm
+[38:22] Searching decoys
+[38:23] Main search
+[38:24] Removing low confidence identifications
+[38:28] Removing interfering precursors
+[38:29] Training neural networks on 39891 target and 43408 decoy PSMs
+[38:50] Training neural networks on 39891 target and 42801 decoy PSMs
+[39:12] Precursors at 1% peptidoform FDR: 45527
+[39:12] Number of IDs at 0.01 FDR: 46128
+[39:12] Calculating protein q-values
+[39:12] Number of genes identified at 1% FDR: 2966 (precursor-level), 2965 (protein-level) (inference performed using proteotypic peptides only)
+[39:12] Quantification
+[39:12] Precursors with scored PTMs at 1% FDR: 3493 out of 3586 considered
+[39:12] Precursors with all scored PTM sites unoccupied at 1% FDR: 42034
+[39:12] Precursors with PTMs localised (when required) with > 90% confidence: 3331 out of 3493
+
+[39:13] File #2/12
+[39:13] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A2.raw
+[39:43] Pre-processing...
+[39:43] 874 MS1 and 87936 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[39:43] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[39:44] RT window set to 0.152305
+[39:44] Recommended MS1 mass accuracy setting: 2.7 ppm
+[39:44] Searching decoys
+[39:45] Main search
+[39:46] Removing low confidence identifications
+[39:50] Removing interfering precursors
+[39:52] Training neural networks on 39713 target and 43101 decoy PSMs
+[40:11] Training neural networks on 39713 target and 42592 decoy PSMs
+[40:33] Precursors at 1% peptidoform FDR: 44858
+[40:33] Number of IDs at 0.01 FDR: 45652
+[40:33] Calculating protein q-values
+[40:33] Number of genes identified at 1% FDR: 2958 (precursor-level), 2924 (protein-level) (inference performed using proteotypic peptides only)
+[40:33] Quantification
+[40:34] Precursors with scored PTMs at 1% FDR: 3743 out of 3834 considered
+[40:34] Precursors with all scored PTM sites unoccupied at 1% FDR: 41115
+[40:34] Precursors with PTMs localised (when required) with > 90% confidence: 3572 out of 3743
+
+[40:34] File #3/12
+[40:34] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A3.raw
+[41:00] Pre-processing...
+[41:00] 874 MS1 and 87933 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[41:00] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[41:01] RT window set to 0.151808
+[41:01] Recommended MS1 mass accuracy setting: 3 ppm
+[41:01] Searching decoys
+[41:02] Main search
+[41:03] Removing low confidence identifications
+[41:08] Removing interfering precursors
+[41:09] Training neural networks on 39801 target and 43306 decoy PSMs
+[41:29] Training neural networks on 39801 target and 42729 decoy PSMs
+[41:51] Precursors at 1% peptidoform FDR: 45777
+[41:51] Number of IDs at 0.01 FDR: 46470
+[41:51] Calculating protein q-values
+[41:51] Number of genes identified at 1% FDR: 2976 (precursor-level), 2952 (protein-level) (inference performed using proteotypic peptides only)
+[41:51] Quantification
+[41:52] Precursors with scored PTMs at 1% FDR: 3787 out of 3859 considered
+[41:52] Precursors with all scored PTM sites unoccupied at 1% FDR: 41990
+[41:52] Precursors with PTMs localised (when required) with > 90% confidence: 3631 out of 3787
+
+[41:52] File #4/12
+[41:52] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\A4.raw
+[42:19] Pre-processing...
+[42:19] 875 MS1 and 87862 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[42:19] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[42:19] RT window set to 0.151754
+[42:19] Recommended MS1 mass accuracy setting: 2.8 ppm
+[42:20] Searching decoys
+[42:20] Main search
+[42:22] Removing low confidence identifications
+[42:25] Removing interfering precursors
+[42:27] Training neural networks on 39766 target and 42917 decoy PSMs
+[42:47] Training neural networks on 39766 target and 42445 decoy PSMs
+[43:09] Precursors at 1% peptidoform FDR: 44688
+[43:09] Number of IDs at 0.01 FDR: 45613
+[43:09] Calculating protein q-values
+[43:09] Number of genes identified at 1% FDR: 2943 (precursor-level), 2928 (protein-level) (inference performed using proteotypic peptides only)
+[43:09] Quantification
+[43:09] Precursors with scored PTMs at 1% FDR: 3751 out of 3898 considered
+[43:09] Precursors with all scored PTM sites unoccupied at 1% FDR: 40937
+[43:09] Precursors with PTMs localised (when required) with > 90% confidence: 3598 out of 3751
+
+[43:10] File #5/12
+[43:10] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C1.raw
+[43:35] Pre-processing...
+[43:35] 874 MS1 and 87951 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[43:35] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[43:36] RT window set to 0.153238
+[43:36] Recommended MS1 mass accuracy setting: 3.2 ppm
+[43:36] Searching decoys
+[43:37] Main search
+[43:38] Removing low confidence identifications
+[43:43] Removing interfering precursors
+[43:44] Training neural networks on 39886 target and 43242 decoy PSMs
+[44:05] Training neural networks on 39886 target and 42628 decoy PSMs
+[44:27] Precursors at 1% peptidoform FDR: 46013
+[44:27] Number of IDs at 0.01 FDR: 46564
+[44:27] Calculating protein q-values
+[44:27] Number of genes identified at 1% FDR: 2976 (precursor-level), 2949 (protein-level) (inference performed using proteotypic peptides only)
+[44:27] Quantification
+[44:28] Precursors with scored PTMs at 1% FDR: 3292 out of 3366 considered
+[44:28] Precursors with all scored PTM sites unoccupied at 1% FDR: 42721
+[44:28] Precursors with PTMs localised (when required) with > 90% confidence: 3145 out of 3292
+
+[44:28] File #6/12
+[44:28] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C2.raw
+[44:57] Pre-processing...
+[44:58] 874 MS1 and 87957 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[44:58] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[44:58] RT window set to 0.152607
+[44:58] Recommended MS1 mass accuracy setting: 3.4 ppm
+[44:58] Searching decoys
+[44:59] Main search
+[45:01] Removing low confidence identifications
+[45:05] Removing interfering precursors
+[45:06] Training neural networks on 39879 target and 43408 decoy PSMs
+[45:25] Training neural networks on 39879 target and 42760 decoy PSMs
+[45:47] Precursors at 1% peptidoform FDR: 46609
+[45:47] Number of IDs at 0.01 FDR: 47369
+[45:47] Calculating protein q-values
+[45:47] Number of genes identified at 1% FDR: 2959 (precursor-level), 2917 (protein-level) (inference performed using proteotypic peptides only)
+[45:47] Quantification
+[45:48] Precursors with scored PTMs at 1% FDR: 3888 out of 3992 considered
+[45:48] Precursors with all scored PTM sites unoccupied at 1% FDR: 42721
+[45:48] Precursors with PTMs localised (when required) with > 90% confidence: 3719 out of 3888
+
+[45:48] File #7/12
+[45:48] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C3.raw
+[46:20] Pre-processing...
+[46:20] 874 MS1 and 87956 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[46:20] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[46:20] RT window set to 0.152173
+[46:20] Recommended MS1 mass accuracy setting: 2.9 ppm
+[46:21] Searching decoys
+[46:21] Main search
+[46:23] Removing low confidence identifications
+[46:27] Removing interfering precursors
+[46:28] Training neural networks on 39835 target and 42646 decoy PSMs
+[46:48] Training neural networks on 39835 target and 42295 decoy PSMs
+[47:10] Precursors at 1% peptidoform FDR: 46267
+[47:10] Number of IDs at 0.01 FDR: 47023
+[47:10] Calculating protein q-values
+[47:10] Number of genes identified at 1% FDR: 2983 (precursor-level), 2972 (protein-level) (inference performed using proteotypic peptides only)
+[47:10] Quantification
+[47:10] Precursors with scored PTMs at 1% FDR: 3375 out of 3466 considered
+[47:10] Precursors with all scored PTM sites unoccupied at 1% FDR: 42892
+[47:10] Precursors with PTMs localised (when required) with > 90% confidence: 3208 out of 3375
+
+[47:11] File #8/12
+[47:11] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\C4.raw
+[47:40] Pre-processing...
+[47:41] 874 MS1 and 87933 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[47:41] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[47:41] RT window set to 0.152707
+[47:41] Recommended MS1 mass accuracy setting: 3 ppm
+[47:41] Searching decoys
+[47:42] Main search
+[47:44] Removing low confidence identifications
+[47:47] Removing interfering precursors
+[47:48] Training neural networks on 39767 target and 43057 decoy PSMs
+[48:08] Training neural networks on 39767 target and 42488 decoy PSMs
+[48:30] Precursors at 1% peptidoform FDR: 45364
+[48:30] Number of IDs at 0.01 FDR: 46080
+[48:30] Calculating protein q-values
+[48:30] Number of genes identified at 1% FDR: 2962 (precursor-level), 2928 (protein-level) (inference performed using proteotypic peptides only)
+[48:30] Quantification
+[48:31] Precursors with scored PTMs at 1% FDR: 3799 out of 3891 considered
+[48:31] Precursors with all scored PTM sites unoccupied at 1% FDR: 41565
+[48:31] Precursors with PTMs localised (when required) with > 90% confidence: 3639 out of 3799
+
+[48:31] File #9/12
+[48:31] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E1.raw
+[49:00] Pre-processing...
+[49:01] 874 MS1 and 87962 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[49:01] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[49:01] RT window set to 0.152315
+[49:01] Recommended MS1 mass accuracy setting: 3.1 ppm
+[49:01] Searching decoys
+[49:02] Main search
+[49:04] Removing low confidence identifications
+[49:07] Removing interfering precursors
+[49:09] Training neural networks on 39843 target and 43277 decoy PSMs
+[49:29] Training neural networks on 39843 target and 42724 decoy PSMs
+[49:51] Precursors at 1% peptidoform FDR: 45530
+[49:51] Number of IDs at 0.01 FDR: 46088
+[49:51] Calculating protein q-values
+[49:51] Number of genes identified at 1% FDR: 2931 (precursor-level), 2910 (protein-level) (inference performed using proteotypic peptides only)
+[49:51] Quantification
+[49:52] Precursors with scored PTMs at 1% FDR: 3498 out of 3575 considered
+[49:52] Precursors with all scored PTM sites unoccupied at 1% FDR: 42032
+[49:52] Precursors with PTMs localised (when required) with > 90% confidence: 3343 out of 3498
+
+[49:52] File #10/12
+[49:52] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E2.raw
+[50:25] Pre-processing...
+[50:26] 874 MS1 and 87943 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[50:26] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[50:26] RT window set to 0.152029
+[50:26] Recommended MS1 mass accuracy setting: 3.3 ppm
+[50:27] Searching decoys
+[50:27] Main search
+[50:29] Removing low confidence identifications
+[50:33] Removing interfering precursors
+[50:34] Training neural networks on 39798 target and 43064 decoy PSMs
+[50:52] Training neural networks on 39798 target and 42545 decoy PSMs
+[51:14] Precursors at 1% peptidoform FDR: 45170
+[51:14] Number of IDs at 0.01 FDR: 45774
+[51:14] Calculating protein q-values
+[51:14] Number of genes identified at 1% FDR: 2935 (precursor-level), 2875 (protein-level) (inference performed using proteotypic peptides only)
+[51:14] Quantification
+[51:15] Precursors with scored PTMs at 1% FDR: 3310 out of 3380 considered
+[51:15] Precursors with all scored PTM sites unoccupied at 1% FDR: 41860
+[51:15] Precursors with PTMs localised (when required) with > 90% confidence: 3167 out of 3310
+
+[51:15] File #11/12
+[51:15] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E3.raw
+[51:47] Pre-processing...
+[51:47] 874 MS1 and 87920 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[51:47] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[51:48] RT window set to 0.152267
+[51:48] Recommended MS1 mass accuracy setting: 3.2 ppm
+[51:48] Searching decoys
+[51:49] Main search
+[51:50] Removing low confidence identifications
+[51:54] Removing interfering precursors
+[51:55] Training neural networks on 39755 target and 43149 decoy PSMs
+[52:16] Training neural networks on 39755 target and 42547 decoy PSMs
+[52:37] Precursors at 1% peptidoform FDR: 44805
+[52:37] Number of IDs at 0.01 FDR: 45354
+[52:37] Calculating protein q-values
+[52:37] Number of genes identified at 1% FDR: 2927 (precursor-level), 2884 (protein-level) (inference performed using proteotypic peptides only)
+[52:37] Quantification
+[52:38] Precursors with scored PTMs at 1% FDR: 3512 out of 3581 considered
+[52:38] Precursors with all scored PTM sites unoccupied at 1% FDR: 41293
+[52:38] Precursors with PTMs localised (when required) with > 90% confidence: 3345 out of 3512
+
+[52:38] File #12/12
+[52:38] Loading run D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\E4.raw
+[53:11] Pre-processing...
+[53:11] 874 MS1 and 87928 MS2 scans in 292 (inferred) and 292 (encoded) cycles, 58412 precursors in range
+[53:11] Calibrating with mass accuracies 22 (MS1), 24 (MS2)
+[53:11] RT window set to 0.153034
+[53:11] Recommended MS1 mass accuracy setting: 3.4 ppm
+[53:12] Searching decoys
+[53:12] Main search
+[53:14] Removing low confidence identifications
+[53:18] Removing interfering precursors
+[53:20] Training neural networks on 39782 target and 43264 decoy PSMs
+[53:39] Training neural networks on 39782 target and 42659 decoy PSMs
+[54:01] Precursors at 1% peptidoform FDR: 44889
+[54:01] Number of IDs at 0.01 FDR: 45624
+[54:01] Calculating protein q-values
+[54:01] Number of genes identified at 1% FDR: 2939 (precursor-level), 2921 (protein-level) (inference performed using proteotypic peptides only)
+[54:01] Quantification
+[54:02] Precursors with scored PTMs at 1% FDR: 3518 out of 3602 considered
+[54:02] Precursors with all scored PTM sites unoccupied at 1% FDR: 41371
+[54:02] Precursors with PTMs localised (when required) with > 90% confidence: 3354 out of 3518
+
+[54:02] Cross-run analysis
+[54:02] Reading quantification information: 12 files
+[54:03] Target precursors at 1% global q-value: 51178
+[54:03] Quantifying peptides
+[55:37] Quantification parameters: 0.285255, 0.00141665, 0.0010995, 0.0142274, 0.0994386, 0.0778943, 0.329502, 0.172483, 0.217414, 0.0515524, 0.0490873, 0.047697, 0.354242, 0.0506738, 0.0596812, 0.0131011
+[55:47] Quantifying proteins
+[55:48] Calculating q-values for protein and gene groups
+[55:48] Calculating global q-values for protein and gene groups
+[55:48] Protein groups with global q-value <= 0.01: 2984
+[55:50] Compressed report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[55:50] Site report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.site_report.parquet
+[55:50] Saving precursor levels matrix
+[55:50] Precursor levels matrix (1% precursor and protein group FDR) saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.pr_matrix.tsv.
+[55:50] Saving protein group levels matrix
+[55:50] Protein groups matrix saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.pg_matrix.tsv.
+[55:50] Saving gene group levels matrix
+[55:50] Gene groups matrix saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.gg_matrix.tsv.
+[55:50] Saving unique genes levels matrix
+[55:50] Unique genes matrix saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.unique_genes_matrix.tsv.
+[55:50] Manifest saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.manifest.txt
+[55:50] Stats report saved to D:\tims_data\zapocty_2026\pxd083748_ecoli_baicalin\ecoli_baicalin.stats.tsv
+

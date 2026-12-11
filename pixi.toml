@@ -1,0 +1,23 @@
+[workspace]
+authors = ["Baaa <curdova.bara@gmail.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "proteomika"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+preview = "quarto preview analysis.qmd"
+render = "quarto render analysis.qmd"  
+
+[dependencies]
+r-base = ">=4.5.3,<4.6"
+r-arrow = ">=25.0.1,<26"
+r-tidyverse = ">=2.0.0,<3"
+r-ggrepel = ">=0.9.8,<0.10"
+r-pheatmap = ">=1.0.13,<2"
+r-gprofiler2 = ">=0.2.4,<0.3"
+r-languageserver = ">=0.3.22,<0.4"
+bioconductor-limma = ">=3.68.5,<4"
+quarto = ">=1.11.9,<2"
+r-rmarkdown = ">=2.32,<3"
+r-knitr = ">=1.52,<2"

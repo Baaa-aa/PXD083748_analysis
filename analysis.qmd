@@ -17,11 +17,12 @@ library(dplyr)
 library(ggplot2)
 library(limma)
 library(gprofiler2)
+library(tidyverse)
 
 set.seed(73)
 ```
 
-## Loading the data
+## Loading and filtering the data
 
 ```{r}
 report <- read_parquet("data/ecoli_baicalin.parquet")
@@ -30,4 +31,250 @@ colnames(report)
 
 samples <- read.delim("data/vzorky.tsv")
 samples
+```
+
+```{r}
+glimpse(report)
+
+# number of precursors per sample
+table(report$Run)
+
+colnames(samples)
+
+```
+
+```{r}
+if ("Decoy" %in% colnames(report)) {
+  report = report %>% filter(Decoy == 0)}
+
+# keep only identifications with 1 % FDR at precursor and protein group level
+report_q = report %>%
+  filter(Q.Value <= 0.01,PG.Q.Value <= 0.01)
+```
+
+```{r}
+# protein group names
+pg_names = report_q %>%
+  distinct(Protein.Group, Protein.Names, Genes)
+
+# split groups into single proteins
+pg_names_long = pg_names %>%
+  separate_rows(Protein.Names, sep = ";")
+
+# remove the whole protein group if any of its members is not E. coli
+contaminant_groups = pg_names %>%
+  filter(grepl("cont", Protein.Group)) %>%
+  pull(Protein.Group)
+
+length(contaminant_groups)
+
+report_clean = report_q %>%
+  filter(!Protein.Group %in% contaminant_groups)
+```
+
+
+```{r}
+filter_summary <- data.frame(
+  step = c("report (up to 5 % FDR)",
+           "q-value filter (1 %)",
+           "contaminants removed"),
+  precursors = c(n_distinct(report$Precursor.Id),
+                 n_distinct(report_q$Precursor.Id),
+                 n_distinct(report_clean$Precursor.Id)),
+  protein_groups = c(n_distinct(report$Protein.Group),
+                     n_distinct(report_q$Protein.Group),
+                     n_distinct(report_clean$Protein.Group))
+)
+
+knitr::kable(filter_summary)
+```
+
+```{r}
+# keep one value per protein per run
+protein_long <- report_clean %>%
+  distinct(Run, Protein.Group, Genes, PG.MaxLFQ)
+
+# should print 0 rows
+protein_long %>%
+  count(Run, Protein.Group) %>%
+  filter(n > 1)
+
+# long -> wide
+protein_wide <- protein_long %>%
+  pivot_wider(names_from = Run, values_from = PG.MaxLFQ)
+
+protein_info <- protein_wide %>%
+  select(Protein.Group, Genes)
+
+protein_matrix <- as.matrix(protein_wide[, samples$Run])
+rownames(protein_matrix) <- protein_wide$Protein.Group
+
+protein_matrix[protein_matrix == 0] <- NA
+
+dim(protein_matrix) # proteins x samples
+head(protein_matrix)
+```
+
+```{r}
+report_q %>%
+  distinct(Run, Protein.Group, PG.MaxLFQ) %>%
+  mutate(is_contaminant = grepl("cont", Protein.Group)) %>%
+  group_by(Run) %>%
+  summarise(contaminant_percent = 100 * sum(PG.MaxLFQ[is_contaminant], na.rm = TRUE) /
+                                        sum(PG.MaxLFQ, na.rm = TRUE)) %>%
+  knitr::kable(digits = 2)
+```
+
+## Quality control
+
+### Identifications per sample
+
+```{r}
+samples = samples %>%
+  mutate(group = recode(skupina,
+                        "kontrola"  = "kontrola",
+                        "MBIC_0.5x" = "1/2 MBIC",
+                        "MBIC_2x"   = "2× MBIC")) %>%
+  select(-skupina)
+
+samples$group = factor(samples$group, levels = c("kontrola", "1/2 MBIC", "2× MBIC"))
+
+knitr::kable(samples)
+```
+
+```{r}
+# set color for each group
+group_colors = c("kontrola" = "#257de0",
+                 "1/2 MBIC" = "#f47230",
+                 "2× MBIC"  = "#00b894")
+
+run_order = samples %>%
+  arrange(group, Run) %>%
+  pull(Run)
+
+run_order
+```
+
+```{r}
+# count precursors and protein groups
+id_counts = report_clean %>%
+  group_by(Run) %>%
+  summarise(precursors = n_distinct(Precursor.Id),
+            protein_groups = n_distinct(Protein.Group)) %>%
+  left_join(samples, by = "Run")
+
+knitr::kable(id_counts)
+```
+
+```{r}
+id_counts_long = id_counts %>%
+  pivot_longer(cols = c(precursors, protein_groups),
+               names_to = "level",
+               values_to = "count") %>%
+  mutate(level = recode(level,
+                        precursors = "Prekurzory",
+                        protein_groups = "Proteinové skupiny"),
+         Run = factor(Run, levels = run_order))
+
+head(id_counts_long, 6) %>% knitr::kable()
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+
+plot_ids = ggplot(id_counts_long, aes(x = Run, y = count, fill = group)) +
+  geom_col(width = 0.7) +
+  facet_wrap(~ level, scales = "free_y") +
+  scale_fill_manual(values = group_colors) +
+  labs(x = "Vzorek", y = "Počet identifikací (1% FDR)", fill = "Skupina") +
+  theme_minimal() +
+  theme(panel.grid.major.x = element_blank())
+
+plot_ids
+
+ggsave("figures/qc_identifikace.png", plot_ids, width = 9, height = 4, dpi = 300)
+```
+
+### Intensity distributions
+
+```{r}
+# log2 transform of the matrix
+log2_matrix = log2(protein_matrix)
+
+knitr::kable(head(log2_matrix, 5), digits = 2)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+
+par(mfrow = c(1, 2))
+hist(protein_matrix[, 1], breaks = 50,
+     main = "Původní škála", xlab = "PG.MaxLFQ")
+hist(log2_matrix[, 1], breaks = 50,
+     main = "log2 škála", xlab = "log2(PG.MaxLFQ)")
+par(mfrow = c(1, 1))
+```
+
+```{r}
+intensity_long = as.data.frame(log2_matrix) %>%
+  mutate(Protein.Group = rownames(log2_matrix)) %>%
+  pivot_longer(cols = -Protein.Group,
+               names_to = "Run",
+               values_to = "log2_intensity") %>%
+  filter(!is.na(log2_intensity)) %>%
+  left_join(samples, by = "Run") %>%
+  mutate(Run = factor(Run, levels = run_order))
+
+head(intensity_long, 10) %>% knitr::kable(digits = 2)
+```
+
+```{r}
+# median log2 intensity of each sample
+intensity_medians = intensity_long %>%
+  group_by(Run, group) %>%
+  summarise(median_log2 = median(log2_intensity),
+            n_proteins = n(),
+            .groups = "drop")
+
+knitr::kable(intensity_medians, digits = 2)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+
+plot_box = ggplot(intensity_long, aes(x = Run, y = log2_intensity, fill = group)) +
+  geom_boxplot(width = 0.7, outlier.size = 0.5) +
+  geom_hline(yintercept = median(intensity_long$log2_intensity),
+             linetype = "dashed", color = "grey40") +
+  scale_fill_manual(values = group_colors) +
+  labs(x = "Vzorek", y = "log2(intenzita MaxLFQ)", fill = "Skupina") +
+  theme_minimal() +
+  theme(panel.grid.major.x = element_blank())
+
+plot_box
+
+ggsave("figures/qc_intenzity_boxplot.png", plot_box, width = 9, height = 5, dpi = 300)
+```
+
+
+
+
+
+
+
+
+
+
+
+## Verze softwaru
+
+```{r}
+R.version.string
+packageVersion("arrow")
+packageVersion("dplyr")
+packageVersion("tidyr")
+sessionInfo()
 ```

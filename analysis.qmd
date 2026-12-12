@@ -259,7 +259,66 @@ plot_box
 ggsave("figures/qc_intenzity_boxplot.png", plot_box, width = 9, height = 5, dpi = 300)
 ```
 
+### Missing values
 
+```{r}
+# number and percentage of missing values in each sample
+missing_per_sample = data.frame(
+  Run = colnames(protein_matrix),
+  n_missing = colSums(is.na(protein_matrix)),
+  percent_missing = 100 * colSums(is.na(protein_matrix)) / nrow(protein_matrix)
+) %>%
+  left_join(samples, by = "Run")
+
+knitr::kable(missing_per_sample, digits = 1, row.names = FALSE)
+```
+
+```{r}
+# in how many samples is each protein missing
+# 0 = measured in all 12 samples, 11 = measured in only 1 sample
+n_missing_per_protein = rowSums(is.na(protein_matrix))
+
+table(n_missing_per_protein)
+
+# share of proteins measured in all 12 samples
+100 * mean(n_missing_per_protein == 0)
+
+# share of missing values in the whole matrix
+100 * mean(is.na(protein_matrix))
+```
+
+```{r}
+protein_summary = data.frame(
+  Protein.Group = rownames(log2_matrix),
+  mean_log2 = rowMeans(log2_matrix, na.rm = TRUE),
+  n_missing = rowSums(is.na(log2_matrix))
+)
+
+head(protein_summary, 10) %>% knitr::kable(digits = 2, row.names = FALSE)
+
+# median intensity of proteins depending on how many values are missing
+protein_summary %>%
+  group_by(n_missing) %>%
+  summarise(n_proteins = n(),
+            median_mean_log2 = median(mean_log2)) %>%
+  knitr::kable(digits = 2)
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+
+plot_mnar = ggplot(protein_summary, aes(x = factor(n_missing), y = mean_log2)) +
+  geom_boxplot(fill = "#257de0", alpha = 0.6, width = 0.7, outlier.size = 0.5) +
+  labs(x = "Počet vzorků s chybějící hodnotou (z 12)",
+       y = "Průměrná log2 intenzita proteinu") +
+  theme_minimal() +
+  theme(panel.grid.major.x = element_blank())
+
+plot_mnar
+
+ggsave("figures/qc_chybejici_vs_intenzita.png", plot_mnar, width = 8, height = 4.5, dpi = 300)
+```
 
 
 

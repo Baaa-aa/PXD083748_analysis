@@ -371,7 +371,53 @@ pheatmap(cor_matrix,
          width = 7, height = 6)
 ```
 
+### PCA
 
+```{r}
+# remove missing values
+complete_proteins = log2_matrix[rowSums(is.na(log2_matrix)) == 0, ]
+
+dim(complete_proteins)
+```
+
+```{r}
+pca = prcomp(t(complete_proteins), center = TRUE, scale. = TRUE)
+
+variance_percent = 100 * pca$sdev^2 / sum(pca$sdev^2)
+
+data.frame(PC = paste0("PC", 1:length(variance_percent)),
+           variance_percent = variance_percent) %>%
+  head(6) %>%
+  knitr::kable(digits = 1)
+```
+
+```{r}
+pca_scores = data.frame(Run = rownames(pca$x),
+                        PC1 = pca$x[, 1],
+                        PC2 = pca$x[, 2]) %>%
+  left_join(samples, by = "Run")
+
+knitr::kable(pca_scores, digits = 1, row.names = FALSE)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5.5
+library(ggrepel)
+
+plot_pca = ggplot(pca_scores, aes(x = PC1, y = PC2, color = group)) +
+  geom_point(size = 3.5) +
+  geom_text_repel(aes(label = Run), color = "grey20", show.legend = FALSE) +
+  scale_color_manual(values = group_colors) +
+  labs(x = paste0("PC1 (", round(variance_percent[1], 1), " % variability)"),
+       y = paste0("PC2 (", round(variance_percent[2], 1), " % variability)"),
+       color = "Skupina") +
+  theme_minimal()
+
+plot_pca
+
+ggsave("figures/qc_pca.png", plot_pca, width = 7, height = 5.5, dpi = 300)
+```
 
 
 

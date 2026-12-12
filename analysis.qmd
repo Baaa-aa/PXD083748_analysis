@@ -320,6 +320,57 @@ plot_mnar
 ggsave("figures/qc_chybejici_vs_intenzita.png", plot_mnar, width = 8, height = 4.5, dpi = 300)
 ```
 
+### Correlation between samples
+
+```{r}
+# Pearson correlation of log2 intensities between all pairs of samples
+cor_matrix = cor(log2_matrix, use = "pairwise.complete.obs", method = "pearson")
+
+knitr::kable(cor_matrix, digits = 3)
+```
+
+```{r}
+# average correlation of each sample with all other samples
+mean_cor = data.frame(
+  Run = colnames(cor_matrix),
+  mean_correlation = (rowSums(cor_matrix) - 1) / (ncol(cor_matrix) - 1)
+) %>%
+  left_join(samples, by = "Run") %>%
+  arrange(mean_correlation)
+
+knitr::kable(mean_cor, digits = 4, row.names = FALSE)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 6
+library(pheatmap)
+
+annotation = data.frame(Skupina = samples$group)
+rownames(annotation) = samples$Run
+annotation_colors = list(Skupina = group_colors)
+
+heatmap_colors = colorRampPalette(c("#cce3fd", "#338ced", "#0e3d7e"))(100)
+
+pheatmap(cor_matrix,
+         color = heatmap_colors,
+         annotation_col = annotation,
+         annotation_colors = annotation_colors,
+         clustering_method = "average",
+         border_color = NA,
+         main = "Pearsonova korelace log2 intenzit")
+
+pheatmap(cor_matrix,
+         color = heatmap_colors,
+         annotation_col = annotation,
+         annotation_colors = annotation_colors,
+         clustering_method = "average",
+         border_color = NA,
+         main = "Pearsonova korelace log2 intenzit",
+         filename = "figures/qc_korelace.png",
+         width = 7, height = 6)
+```
+
 
 
 

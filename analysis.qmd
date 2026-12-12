@@ -419,6 +419,113 @@ plot_pca
 ggsave("figures/qc_pca.png", plot_pca, width = 7, height = 5.5, dpi = 300)
 ```
 
+## Preprocessing
+
+### Valid measurements filter
+
+```
+Logarithmic transformation was already done in the previous section
+```
+
+```{r}
+# minimum number of valid values required in at least one group
+min_valid = 3
+
+runs_control = samples$Run[samples$group == "kontrola"]
+runs_half    = samples$Run[samples$group == "1/2 MBIC"]
+runs_double  = samples$Run[samples$group == "2× MBIC"]
+
+runs_control
+runs_half
+runs_double
+```
+
+```{r}
+# for each protein: how many values were measured in each group
+valid_counts = data.frame(
+  Protein.Group = rownames(log2_matrix),
+  n_control = rowSums(!is.na(log2_matrix[, runs_control])),
+  n_half    = rowSums(!is.na(log2_matrix[, runs_half])),
+  n_double  = rowSums(!is.na(log2_matrix[, runs_double]))
+)
+
+# keep the protein if at least one group has enough valid values
+valid_counts$keep = valid_counts$n_control >= min_valid |
+                    valid_counts$n_half    >= min_valid |
+                    valid_counts$n_double  >= min_valid
+
+head(valid_counts, 10) %>% knitr::kable(row.names = FALSE)
+```
+
+```{r}
+# examples of removed proteins
+valid_counts %>%
+  filter(!keep) %>%
+  head(10) %>%
+  knitr::kable(row.names = FALSE)
+
+# how many proteins were kept and removed
+table(valid_counts$keep)
+```
+
+```{r}
+filtered_matrix = log2_matrix[valid_counts$keep, ]
+
+dim(filtered_matrix)
+100 * mean(is.na(filtered_matrix)) # missing values left after filtering
+```
+
+```{r}
+# kept proteins that are completely missing in some group
+on_off = valid_counts %>%
+  filter(keep) %>%
+  filter(n_control == 0 | n_half == 0 | n_double == 0)
+
+nrow(on_off)
+
+on_off %>%
+  left_join(protein_info, by = "Protein.Group") %>%
+  head(15) %>%
+  knitr::kable(row.names = FALSE)
+```
+
+### Normalization
+
+```{r}
+# median of each sample and the overall median
+sample_medians = apply(filtered_matrix, 2, median, na.rm = TRUE)
+overall_median = median(filtered_matrix, na.rm = TRUE)
+
+overall_median
+
+# how far each sample is from the overall median (in log2 units)
+data.frame(Run = names(sample_medians),
+           median_log2 = sample_medians,
+           shift_from_overall = sample_medians - overall_median) %>%
+  left_join(samples, by = "Run") %>%
+  knitr::kable(digits = 3, row.names = FALSE)
+
+max_shift = max(abs(sample_medians - overall_median))
+max_shift
+2^max_shift
+```
+
+```{r}
+use_median_normalization = TRUE
+
+normalized_matrix = filtered_matrix
+
+if (use_median_normalization) {
+  # for each sample subtract its median, add back the overall median
+  for (run in colnames(filtered_matrix)) {
+    normalized_matrix[, run] = filtered_matrix[, run] - sample_medians[run] + overall_median
+  }
+}
+
+apply(normalized_matrix, 2, median, na.rm = TRUE) %>% round(3)
+
+knitr::kable(head(normalized_matrix, 5), digits = 2)
+```
 
 
 

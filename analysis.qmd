@@ -527,8 +527,153 @@ apply(normalized_matrix, 2, median, na.rm = TRUE) %>% round(3)
 knitr::kable(head(normalized_matrix, 5), digits = 2)
 ```
 
+### Imputation of missing values
 
+```{r}
+# mean = sample mean - 1.8 * SD, width = 0.3 * SD
+sample_means = apply(normalized_matrix, 2, mean, na.rm = TRUE)
+sample_sds   = apply(normalized_matrix, 2, sd, na.rm = TRUE)
 
+impute_means = sample_means - 1.8 * sample_sds
+impute_sds   = 0.3 * sample_sds
+
+data.frame(Run = names(sample_means),
+           measured_mean = sample_means,
+           measured_sd = sample_sds,
+           impute_mean = impute_means,
+           impute_sd = impute_sds) %>%
+  knitr::kable(digits = 2, row.names = FALSE)
+```
+
+```{r}
+# impute only where a protein is missing in all samples of a group
+# start with a matrix full of FALSE
+to_impute = matrix(FALSE,
+                   nrow = nrow(normalized_matrix),
+                   ncol = ncol(normalized_matrix),
+                   dimnames = dimnames(normalized_matrix))
+
+for (runs in list(runs_control, runs_half, runs_double)) {
+  missing_in_whole_group = rowSums(!is.na(normalized_matrix[, runs])) == 0
+  to_impute[missing_in_whole_group, runs] = TRUE
+}
+
+sum(to_impute)
+sum(rowSums(to_impute) > 0) # number of proteins affected (should be 18)
+sum(is.na(normalized_matrix))
+```
+
+```{r}
+# fill the marked cells with random values from each sample's low distribution
+imputed_matrix = normalized_matrix
+
+for (run in colnames(imputed_matrix)) {
+  rows_to_fill = which(to_impute[, run])
+  imputed_matrix[rows_to_fill, run] = rnorm(length(rows_to_fill),
+                                            mean = impute_means[run],
+                                            sd = impute_sds[run])
+}
+```
+
+```{r}
+# which proteins were imputed, and in which group
+imputed_summary = data.frame(
+  Protein.Group = rownames(to_impute),
+  imputed_in_control = rowSums(to_impute[, runs_control]) > 0,
+  imputed_in_half    = rowSums(to_impute[, runs_half]) > 0,
+  imputed_in_double  = rowSums(to_impute[, runs_double]) > 0
+) %>%
+  filter(imputed_in_control | imputed_in_half | imputed_in_double) %>%
+  left_join(protein_info, by = "Protein.Group")
+
+knitr::kable(imputed_summary, row.names = FALSE)
+```
+
+```{r}
+imputed_matrix[imputed_summary$Protein.Group, run_order] %>%
+  head(10) %>%
+  knitr::kable(digits = 1)
+```
+
+```{r}
+# missing values that remain
+sum(is.na(imputed_matrix))
+100 * mean(is.na(imputed_matrix))
+sum(rowSums(is.na(imputed_matrix)) > 0) # number of proteins that still have some NA
+```
+
+### Check after preprocessing
+
+```{r}
+values_long = data.frame(
+  value   = as.vector(imputed_matrix),
+  imputed = as.vector(to_impute)
+) %>%
+  filter(!is.na(value)) %>%
+  mutate(type = ifelse(imputed, "imputovaná", "naměřená"))
+
+head(values_long, 5) %>% knitr::kable(digits = 2)
+
+values_long %>%
+  group_by(type) %>%
+  summarise(n = n(),
+            min = min(value),
+            median = median(value),
+            max = max(value)) %>%
+  knitr::kable(digits = 2)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+
+plot_imputed = ggplot(values_long, aes(x = value, fill = type)) +
+  geom_density(alpha = 0.6, color = NA) +
+  scale_fill_manual(values = c("naměřená" = "#257de0", "imputovaná" = "#f47230")) +
+  labs(x = "log2 intenzita (normalizovaná)", y = "Hustota", fill = "Hodnota") +
+  theme_minimal()
+
+plot_imputed
+
+ggsave("figures/imputace_rozlozeni.png", plot_imputed, width = 7, height = 4, dpi = 300)
+```
+
+```{r}
+# PCA on the final matrix
+pca_input = imputed_matrix[rowSums(is.na(imputed_matrix)) == 0, ]
+dim(pca_input)
+
+pca_after = prcomp(t(pca_input), center = TRUE, scale. = TRUE)
+variance_after = 100 * pca_after$sdev^2 / sum(pca_after$sdev^2)
+
+data.frame(PC = paste0("PC", 1:6),
+           before_preprocessing = variance_percent[1:6],
+           after_preprocessing  = variance_after[1:6]) %>%
+  knitr::kable(digits = 1)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5.5
+
+pca_after_scores = data.frame(Run = rownames(pca_after$x),
+                              PC1 = pca_after$x[, 1],
+                              PC2 = pca_after$x[, 2]) %>%
+  left_join(samples, by = "Run")
+
+plot_pca_after = ggplot(pca_after_scores, aes(x = PC1, y = PC2, color = group)) +
+  geom_point(size = 3.5) +
+  geom_text_repel(aes(label = Run), color = "grey20", show.legend = FALSE) +
+  scale_color_manual(values = group_colors) +
+  labs(x = paste0("PC1 (", round(variance_after[1], 1), " % variability)"),
+       y = paste0("PC2 (", round(variance_after[2], 1), " % variability)"),
+       color = "Skupina") +
+  theme_minimal()
+
+plot_pca_after
+
+ggsave("figures/pca_po_predzpracovani.png", plot_pca_after, width = 7, height = 5.5, dpi = 300)
+```
 
 
 

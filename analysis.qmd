@@ -676,8 +676,200 @@ ggsave("figures/pca_po_predzpracovani.png", plot_pca_after, width = 7, height = 
 ```
 
 
+# Differential Analysis
 
-## Verze softwaru
+## Design matrix and contrasts
+
+```{r}
+# short group valid group names
+group_short = factor(samples$group,
+                     levels = c("kontrola", "1/2 MBIC", "2× MBIC"),
+                     labels = c("control", "half", "double"))
+
+data.frame(Run = samples$Run, group = samples$group, group_short = group_short) %>%
+  knitr::kable()
+```
+
+```{r}
+# Design matrix: one row per sample, one column per group (1 = sample belongs to that group)
+design = model.matrix(~ 0 + group_short)
+colnames(design) = levels(group_short)
+rownames(design) = samples$Run
+
+design
+```
+
+```{r}
+# Contrast matrix:
+contrast_matrix = makeContrasts(
+  half_vs_control   = half - control,
+  double_vs_control = double - control,
+  double_vs_half    = double - half,
+  levels = design
+)
+
+contrast_matrix
+```
+
+## Linear model and Bayes
+
+```{r}
+fit = lmFit(imputed_matrix, design)
+
+# group means (log2) of the first proteins
+knitr::kable(head(fit$coefficients, 5), digits = 2)
+
+# number of values used - 3 group means
+# 9 = all 12 values present
+table(fit$df.residual)
+```
+
+```{r}
+fit_contrasts = contrasts.fit(fit, contrast_matrix)
+
+knitr::kable(head(fit_contrasts$coefficients, 5), digits = 2)
+```
+
+```{r}
+# 
+# trend = TRUE prior variance depends on average intensity
+# robust = TRUE a few extremely variable proteins don't distort the prior
+fit_eb = eBayes(fit_contrasts, trend = TRUE, robust = TRUE)
+
+# how much information was borrowed
+summary(fit_eb$df.prior)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+
+plotSA(fit_eb, xlab = "Průměrná log2 intenzita", ylab = "sqrt(směrodatná odchylka)")
+```
+
+## Results per contrast and F-test
+
+```{r}
+fdr_cutoff    = 0.05
+log2fc_cutoff = log2(1.5)
+
+all_results = data.frame()
+
+for (contrast_name in colnames(contrast_matrix)) {
+  res = topTable(fit_eb, coef = contrast_name, number = Inf, sort.by = "none")
+  res$Protein.Group = rownames(res)
+  res$contrast = contrast_name
+  all_results = rbind(all_results, res)
+}
+
+# add gene names, imputation flag and change label
+all_results = all_results %>%
+  left_join(protein_info, by = "Protein.Group") %>%
+  mutate(imputed = Protein.Group %in% imputed_summary$Protein.Group,
+         significance = case_when(
+           adj.P.Val < fdr_cutoff & logFC >=  log2fc_cutoff ~ "up",
+           adj.P.Val < fdr_cutoff & logFC <= -log2fc_cutoff ~ "down",
+           TRUE ~ "ns"
+         ))
+
+head(all_results, 5) %>% knitr::kable(digits = 3, row.names = FALSE)
+```
+
+```{r}
+# number of up / down / not significant proteins in each contrast
+all_results %>%
+  count(contrast, significance) %>%
+  pivot_wider(names_from = significance, values_from = n, values_fill = 0) %>%
+  knitr::kable()
+
+# how many of the significant ones depend on imputation
+all_results %>%
+  filter(significance != "ns") %>%
+  count(contrast, imputed) %>%
+  knitr::kable()
+
+# significant by FDR only, without the fold-change cutoff
+all_results %>%
+  filter(adj.P.Val < fdr_cutoff) %>%
+  count(contrast) %>%
+  knitr::kable()
+```
+
+```{r}
+# top 10 proteins of the main contrast
+all_results %>%
+  filter(contrast == "double_vs_control") %>%
+  arrange(adj.P.Val) %>%
+  select(Protein.Group, Genes, logFC, AveExpr, P.Value, adj.P.Val, significance, imputed) %>%
+  head(10) %>%
+  knitr::kable(digits = 4, row.names = FALSE)
+```
+
+```{r}
+# F-test
+results_F = topTable(fit_eb, coef = NULL, number = Inf, sort.by = "none")
+results_F$Protein.Group = rownames(results_F)
+
+head(results_F, 5) %>% knitr::kable(digits = 4, row.names = FALSE)
+
+sum(results_F$adj.P.Val < fdr_cutoff) # number of proteins changing somewhere
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+
+ggplot(all_results, aes(x = P.Value)) +
+  geom_histogram(breaks = seq(0, 1, by = 0.05), fill = "#257de0", color = "white") +
+  facet_wrap(~ contrast) +
+  labs(x = "p-hodnota (neupravená)", y = "Počet proteinů") +
+  theme_minimal()
+```
+
+
+```{r}
+\results_wide = all_results %>%
+  select(Protein.Group, Genes, contrast, logFC, P.Value, adj.P.Val, significance) %>%
+  pivot_wider(names_from = contrast,
+              values_from = c(logFC, P.Value, adj.P.Val, significance))
+
+colnames(results_wide)
+```
+
+```{r}
+\F_table = results_F %>%
+  select(Protein.Group, AveExpr, F,
+         F_P.Value = P.Value,
+         F_adj.P.Val = adj.P.Val)
+
+results_export = results_wide %>%
+  left_join(F_table, by = "Protein.Group") %>%
+  mutate(imputed = Protein.Group %in% imputed_summary$Protein.Group) %>%
+  arrange(F_adj.P.Val)
+
+dim(results_export)
+head(results_export, 5) %>% knitr::kable(digits = 4)
+
+write.table(results_export, "results/limma_vysledky.tsv",
+            sep = "\t", row.names = FALSE, quote = FALSE)
+```
+
+```{r}
+png("figures/limma_plotSA.png", width = 7, height = 5, units = "in", res = 300)
+plotSA(fit_eb, xlab = "Průměrná log2 intenzita", ylab = "sqrt(směrodatná odchylka)")
+dev.off()
+
+plot_pval = ggplot(all_results, aes(x = P.Value)) +
+  geom_histogram(breaks = seq(0, 1, by = 0.05), fill = "#257de0", color = "white") +
+  facet_wrap(~ contrast) +
+  labs(x = "p-hodnota (neupravená)", y = "Počet proteinů") +
+  theme_minimal()
+
+ggsave("figures/limma_pvalue_histogram.png", plot_pval, width = 9, height = 3.5, dpi = 300)
+```
+
+
+# Verze softwaru
 
 ```{r}
 R.version.string

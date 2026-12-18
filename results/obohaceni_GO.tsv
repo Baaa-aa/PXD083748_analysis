@@ -1,0 +1,123 @@
+seznam	ID	Description	GeneRatio	BgRatio	pvalue	p.adjust	Count	geneID
+half_vs_control_up	GO:0009237	siderophore metabolic process	8/122	10/2398	1.48239931493338e-09	2.1939509861014e-07	8	entC/entF/fes/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0009712	catechol-containing compound metabolic process	8/122	10/2398	1.48239931493338e-09	2.1939509861014e-07	8	entC/entF/fes/entB/entA/entH/entE/entD
+half_vs_control_up	GO:1901334	lactone metabolic process	8/122	10/2398	1.48239931493338e-09	2.1939509861014e-07	8	entC/entF/fes/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0016999	antibiotic metabolic process	8/122	12/2398	1.49535647582507e-08	1.32787655053267e-06	8	entC/entF/fes/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0044550	secondary metabolite biosynthetic process	7/122	10/2398	7.87848817485562e-08	5.27693210705573e-06	7	entC/entF/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0019184	nonribosomal peptide biosynthetic process	7/122	12/2398	4.77183850660959e-07	2.35410699659407e-05	7	entC/entF/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0006518	peptide metabolic process	7/122	19/2398	2.2488119011138e-05	0.000998472484094526	7	entC/entF/entB/entA/entH/entE/entD
+half_vs_control_up	GO:0006826	iron ion transport	9/122	45/2398	0.000318162413435229	0.0128421919604765	9	feoB/yddB/fepA/fhuE/fes/fhuF/ccmA/feoA/tonB
+half_vs_control_up	GO:0009263	deoxyribonucleotide biosynthetic process	5/122	14/2398	0.000434296493258267	0.0129728495879867	5	grxA/nrdG/nrdE/nrdD/nrdF
+half_vs_control_up	GO:0009245	lipid A biosynthetic process	6/122	21/2398	0.000443248657346041	0.0129728495879867	6	arnD/arnA/arnC/eptA/arnB/arnT
+half_vs_control_up	GO:0046493	lipid A metabolic process	6/122	21/2398	0.000443248657346041	0.0129728495879867	6	arnD/arnA/arnC/eptA/arnB/arnT
+half_vs_control_up	GO:0009247	glycolipid biosynthetic process	6/122	22/2398	0.000584362594053454	0.0129728495879867	6	arnD/arnA/arnC/eptA/arnB/arnT
+half_vs_control_up	GO:0033212	iron import into cell	6/122	22/2398	0.000584362594053454	0.0129728495879867	6	feoB/fepA/fhuE/fes/fhuF/ccmA
+half_vs_control_up	GO:1901269	lipooligosaccharide metabolic process	6/122	22/2398	0.000584362594053454	0.0129728495879867	6	arnD/arnA/arnC/eptA/arnB/arnT
+half_vs_control_up	GO:1901271	lipooligosaccharide biosynthetic process	6/122	22/2398	0.000584362594053454	0.0129728495879867	6	arnD/arnA/arnC/eptA/arnB/arnT
+half_vs_control_up	GO:0006879	intracellular iron ion homeostasis	8/122	41/2398	0.000826130995850909	0.0166728255526274	8	feoB/exbD/fepA/fhuE/fes/fhuF/ccmA/tonB
+half_vs_control_up	GO:0015850	organic hydroxy compound transport	6/122	24/2398	0.000969177273619662	0.0180191061707812	6	mdtA/fepA/acrD/mdtC/ybhR/mdtB
+half_vs_control_up	GO:0140317	export across cell outer membrane	4/122	10/2398	0.00105517288387457	0.0180191061707812	4	mdtA/acrD/mdtC/mdtB
+half_vs_control_up	GO:0140330	xenobiotic detoxification by transmembrane export across the cell outer membrane	4/122	10/2398	0.00105517288387457	0.0180191061707812	4	mdtA/acrD/mdtC/mdtB
+half_vs_control_up	GO:0098754	detoxification	10/122	65/2398	0.00132475205516124	0.0217848115737626	10	ccp/katG/mdtA/ahpF/sad/acrD/mdtC/ybhR/mdtB/frmB
+half_vs_control_up	GO:0009262	deoxyribonucleotide metabolic process	5/122	19/2398	0.0020532219483065	0.0308537730650182	5	grxA/nrdG/nrdE/nrdD/nrdF
+half_vs_control_up	GO:0015721	bile acid and bile salt transport	4/122	12/2398	0.00229664455453219	0.0308537730650182	4	mdtA/acrD/mdtC/mdtB
+half_vs_control_up	GO:0046385	deoxyribose phosphate biosynthetic process	4/122	12/2398	0.00229664455453219	0.0308537730650182	4	nrdG/nrdE/nrdD/nrdF
+half_vs_control_up	GO:0030001	metal ion transport	12/122	94/2398	0.00236267631578969	0.0308537730650182	12	feoB/yddB/fepA/fhuE/fes/fhuF/ybhR/ccmA/kdpB/feoA/tonB/kdpC
+half_vs_control_down	GO:0006935	chemotaxis	23/72	35/2398	1.34721569289268e-28	2.57318197342501e-26	23	fliG/aer/fliI/cheA/cheR/cheB/motB/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliP/cheY/cheW/fliO/fliH/flgC
+half_vs_control_down	GO:0040011	locomotion	26/72	54/2398	1.8730319120941e-27	2.38499396806649e-25	26	fliG/dosC/aer/fliI/cheA/cheR/cheB/motB/flhA/tar/cheZ/motA/trg/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliP/cheY/cheW/fliO/fliH/flgC
+half_vs_control_down	GO:0009605	response to external stimulus	23/72	47/2398	2.04525359975694e-24	1.95321718776788e-22	23	fliG/aer/fliI/cheA/cheR/cheB/motB/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliP/cheY/cheW/fliO/fliH/flgC
+half_vs_control_down	GO:0071973	bacterial-type flagellum-dependent cell motility	24/72	67/2398	1.76193381187886e-21	9.6151245162532e-20	24	fliG/dosC/fliI/flgL/fliD/motB/flhA/fliF/cheZ/motA/fliC/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliP/cheY/flgE/fliO/fliH/flgC
+half_vs_control_down	GO:0042221	response to chemical	31/72	315/2398	1.69428516765548e-10	7.19129926715992e-09	31	fliG/aer/zinT/fliI/efeO/modA/cheA/cheR/cheB/motB/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/efeB/flgB/fliP/cheY/ftnA/ylaC/cheW/fliO/bhsA/fliH/flgC/punC
+half_vs_control_down	GO:0044781	bacterial-type flagellum organization	10/72	31/2398	8.46156743351139e-09	3.23231875960135e-07	10	fliG/flgK/fliI/flhA/fliE/fliP/flgN/flhE/fliO/fliH
+half_vs_control_down	GO:0040012	regulation of locomotion	7/72	24/2398	3.77598807493633e-06	0.000110955957278898	7	dosC/cheA/cheZ/ycgR/tsr/pdeH/cheY
+half_vs_control_down	GO:0044780	bacterial-type flagellum assembly	7/72	26/2398	6.83942551902396e-06	0.000186618610590511	7	fliG/flgK/fliI/flhA/fliE/fliP/flgN
+half_vs_control_down	GO:0036211	protein modification process	6/72	21/2398	2.25687596329106e-05	0.000574751078651457	6	selO/cheR/cheB/tar/cheY/cheW
+half_vs_control_down	GO:1902021	regulation of bacterial-type flagellum-dependent cell motility	6/72	22/2398	3.02999078561003e-05	0.000657595753376493	6	dosC/cheZ/ycgR/tsr/pdeH/cheY
+half_vs_control_down	GO:0009306	protein secretion	5/72	14/2398	3.44290970354185e-05	0.000657595753376493	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0035592	establishment of protein localization to extracellular region	5/72	14/2398	3.44290970354185e-05	0.000657595753376493	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0071692	protein localization to extracellular region	5/72	14/2398	3.44290970354185e-05	0.000657595753376493	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0032940	secretion by cell	5/72	16/2398	7.16648271526977e-05	0.0011902593031448	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0046903	secretion	5/72	16/2398	7.16648271526977e-05	0.0011902593031448	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0007165	signal transduction	9/72	76/2398	0.000338791377276611	0.00539242942165272	9	aer/cheA/cheB/tar/trg/tsr/cheY/cheW/sixA
+half_vs_control_down	GO:0071806	protein transmembrane transport	5/72	22/2398	0.000375248944469359	0.00573380387149181	5	fliI/flhA/fliP/fliO/fliH
+half_vs_control_down	GO:0007154	cell communication	9/72	82/2398	0.000602810342995823	0.0085286500379409	9	aer/cheA/cheB/tar/trg/tsr/cheY/cheW/sixA
+half_vs_control_down	GO:0023052	signaling	9/72	82/2398	0.000602810342995823	0.0085286500379409	9	aer/cheA/cheB/tar/trg/tsr/cheY/cheW/sixA
+half_vs_control_down	GO:0048583	regulation of response to stimulus	4/72	17/2398	0.0013229433023467	0.0168454780498813	4	cheA/cheZ/cheY/sixA
+half_vs_control_down	GO:0006811	monoatomic ion transport	12/72	166/2398	0.00321749552347882	0.0379555884449396	12	fliI/ompF/modA/motB/dppF/motA/cyoB/modC/efeB/ftnA/satP/efeU
+double_vs_control_up	GO:0016052	carbohydrate catabolic process	43/306	100/2398	1.15449261145041e-14	6.76532670309942e-12	43	fdhF/srlD/treA/malZ/malP/fucK/rspA/glgP/hycE/mdh/glpK/pykA/glk/uxaC/malQ/dhaM/treF/uxaA/fucI/garD/garR/treC/dhaK/garL/uxaB/glgX/gldA/aldA/agp/lacZ/dhaL/kduD/galT/hycG/kduI/hycF/hybA/ulaD/galK/kdgK/rcsB/araC/hycC
+double_vs_control_up	GO:0009056	catabolic process	89/306	376/2398	1.06510975104029e-10	2.08051438036537e-08	89	fdhF/srlD/treA/fadA/malZ/hcp/malP/fucK/rspA/ahpC/katG/glgP/xdhB/hycE/mdh/dadA/katE/glpK/uxuA/ahpF/fdnG/pykA/fadJ/glaH/glk/narK/astA/uxaC/malQ/uxuB/dhaM/sad/treF/degP/uxaA/hmp/yhbO/fadI/fucI/aegA/garD/astC/glpQ/garR/gpr/treC/dhaK/nanA/garL/uxaB/dkgA/ssuD/glgX/acs/fadB/gldA/dadX/tnaA/slt/aldA/agp/lacZ/dhaL/loiP/kduD/galT/hycG/fadE/kduI/hycF/hybA/ulaD/rihC/feaB/galK/anmK/xdhA/ggt/gabD/kdgK/fdnH/rihA/fsaA/rcsB/araC/frmB/kbaZ/hycC/astD
+double_vs_control_up	GO:0044282	small molecule catabolic process	58/306	208/2398	6.30992891765002e-10	9.24404586435728e-08	58	fdhF/srlD/fadA/fucK/hycE/dadA/glpK/uxuA/fadJ/glaH/astA/uxaC/uxuB/dhaM/sad/uxaA/yhbO/fadI/fucI/aegA/garD/astC/garR/gpr/dhaK/nanA/garL/uxaB/dkgA/ssuD/acs/fadB/gldA/dadX/tnaA/aldA/agp/dhaL/kduD/galT/hycG/fadE/kduI/hycF/hybA/ulaD/rihC/feaB/galK/anmK/gabD/kdgK/rihA/fsaA/araC/frmB/hycC/astD
+double_vs_control_up	GO:0070887	cellular response to chemical stimulus	38/306	124/2398	5.53377151804797e-08	5.40465018262686e-06	38	dsbA/mgtA/treA/fadA/yggE/hcp/ccp/ahpC/katG/katE/ahpF/grxA/fhuE/malE/cysD/sad/treF/hmp/yhbO/gpr/proX/dkgA/argT/gldA/kdpD/loiP/feaB/proP/gabD/mntH/rcsB/proV/yfcG/ycfJ/frmB/marR/proW/glpF
+double_vs_control_up	GO:0015980	energy derivation by oxidation of organic compounds	36/306	132/2398	3.0717473670504e-06	0.000257149136727362	36	fdhF/torT/malP/ccp/frdC/glgP/hycE/mdh/acnA/aceA/fdnG/pykA/glk/fumC/malQ/glgA/sad/pflB/gltA/ynfG/glgX/glgB/gldA/hycG/hycF/hybA/aceB/fumB/dcuB/fdnH/ydhU/hybO/napC/napB/hybB/hycC
+double_vs_control_up	GO:0042221	response to chemical	67/306	315/2398	3.58018935537377e-06	0.000262248870281129	67	dsbA/mgtA/treA/fadA/yggE/hcp/ccp/mglB/arnD/ahpC/katG/arnA/mdtA/arnC/katE/yoaC/ahpF/grxA/eptA/fhuE/evgS/dppA/malE/cysD/sad/treF/hmp/yhbO/basS/ybhG/acrD/gpr/proX/arnB/mdtC/dkgA/argT/dacC/ybhF/acs/gldA/kdpD/ybhR/loiP/mdtB/rcnB/arnT/tehB/feaB/hemF/yaaA/proP/rbsB/gabD/qseB/basR/mntH/rcsB/proV/yfcG/ycfJ/frmB/marR/proW/tehA/tufB/glpF
+double_vs_control_up	GO:0006970	response to osmotic stress	15/306	34/2398	5.27928953503277e-06	0.000343740407503245	15	treA/otsA/osmY/katE/treF/betB/betI/proX/osmE/loiP/proP/betA/otsB/proV/proW
+double_vs_control_up	GO:0005984	disaccharide metabolic process	8/306	11/2398	7.52689712594735e-06	0.000412581702930462	8	treA/otsA/malZ/malQ/treF/treC/lacZ/otsB
+double_vs_control_up	GO:0008643	carbohydrate transport	21/306	61/2398	8.44877207366135e-06	0.000412581702930462	21	manY/manX/mglB/malE/dhaM/mglA/manZ/malF/glpT/exuT/malK/lamB/malM/rbsB/galP/srlB/kbaZ/malG/wza/mglC/glpF
+double_vs_control_up	GO:0019184	nonribosomal peptide biosynthetic process	8/306	12/2398	2.00871911514479e-05	0.000840792429624889	8	entC/ahpC/entB/entA/entH/ggt/entE/entD
+double_vs_control_up	GO:0034219	carbohydrate transmembrane transport	19/306	55/2398	2.18345241874382e-05	0.000853002078255919	19	manY/manX/mglB/malE/dhaM/mglA/manZ/malF/glpT/exuT/malK/lamB/rbsB/galP/srlB/kbaZ/malG/mglC/glpF
+double_vs_control_up	GO:0006950	response to stress	86/306	462/2398	3.66430401810625e-05	0.00123771103283652	86	feoB/treA/otsA/yggE/hcp/ccp/osmY/ahpC/katG/raiA/yjfN/katE/acnA/glpK/uxuA/yoaC/ahpF/glaH/grxA/oppA/ssuA/fumC/malE/glgA/cysD/dhaM/sad/treF/betB/degP/hmp/yhbO/ung/cspD/betI/gpr/treC/dhaK/proX/yjiM/mglA/ssuD/argT/glgX/rpoS/glgB/dctA/ybiX/baeS/apaG/malF/osmE/ybhR/yeaD/srkA/loiP/sufD/rcnB/blc/rihC/sufE/hemF/lamB/fumB/cpxP/yaaA/betT/proP/hslJ/sufA/betA/feoA/kdgK/gadW/mntH/cstA/otsB/rcsB/proV/sbmC/yfcG/ycfJ/marR/proW/mglC/rmf
+double_vs_control_up	GO:0009237	siderophore metabolic process	7/306	10/2398	4.39895567049924e-05	0.00123771103283652	7	entC/ahpC/entB/entA/entH/entE/entD
+double_vs_control_up	GO:0044550	secondary metabolite biosynthetic process	7/306	10/2398	4.39895567049924e-05	0.00123771103283652	7	entC/ahpC/entB/entA/entH/entE/entD
+double_vs_control_up	GO:1901334	lactone metabolic process	7/306	10/2398	4.39895567049924e-05	0.00123771103283652	7	entC/entB/entA/ulaD/entH/entE/entD
+double_vs_control_up	GO:0015944	formate oxidation	8/306	13/2398	4.64669671030775e-05	0.00123771103283652	8	fdhF/hycE/fdnG/hycG/hycF/hybA/fdnH/hycC
+double_vs_control_up	GO:0019751	polyol metabolic process	12/306	28/2398	6.83454862282695e-05	0.00166876895540691	12	srlD/glpK/uxuB/dhaM/glpQ/dhaK/uxaB/gldA/glpT/dhaL/hybA/ygcP
+double_vs_control_up	GO:0019405	alditol catabolic process	8/306	14/2398	9.64816212850244e-05	0.00194959414044911	8	srlD/glpK/dhaM/dhaK/uxaB/gldA/dhaL/hybA
+double_vs_control_up	GO:0018958	phenol-containing compound metabolic process	7/306	11/2398	0.000107799210968321	0.00203775282669148	7	entC/entB/entA/feaB/entH/entE/entD
+double_vs_control_up	GO:0016054	organic acid catabolic process	32/306	132/2398	0.000146135597598384	0.00267610813102041	32	fadA/dadA/uxuA/fadJ/glaH/astA/uxaC/uxuB/sad/uxaA/fadI/garD/astC/garR/nanA/garL/uxaB/ssuD/acs/fadB/dadX/tnaA/aldA/kduD/fadE/kduI/ulaD/feaB/anmK/gabD/kdgK/astD
+double_vs_control_up	GO:0046174	polyol catabolic process	8/306	15/2398	0.000184007266103432	0.0032675229677761	8	srlD/glpK/dhaM/dhaK/uxaB/gldA/dhaL/hybA
+double_vs_control_up	GO:0006071	glycerol metabolic process	9/306	19/2398	0.000229317201343056	0.00383942514248659	9	glpK/dhaM/glpQ/dhaK/gldA/glpT/dhaL/hybA/ygcP
+double_vs_control_up	GO:0015850	organic hydroxy compound transport	10/306	24/2398	0.000373091183894855	0.00575345878322066	10	mdtA/fepA/acrD/mdtC/ybhF/glpT/ybhR/mdtB/srlB/glpF
+double_vs_control_up	GO:0006518	peptide metabolic process	8/306	19/2398	0.00135853583671913	0.0165854583399461	8	entC/ahpC/entB/entA/entH/ggt/entE/entD
+double_vs_control_up	GO:0016999	antibiotic metabolic process	6/306	12/2398	0.00193910923538488	0.0226109837687975	6	entC/entB/entA/entH/entE/entD
+double_vs_control_up	GO:0046835	carbohydrate phosphorylation	7/306	18/2398	0.00466767715721568	0.0466847554033439	7	fucK/dhaM/dhaK/dhaL/galT/galK/kdgK
+double_vs_control_up	GO:0072593	reactive oxygen species metabolic process	5/306	10/2398	0.00478000908566661	0.0466847554033439	5	ccp/ahpC/katG/katE/ahpF
+double_vs_control_down	GO:0006935	chemotaxis	29/233	35/2398	8.0460294719817e-25	2.34541759108267e-22	29	fliG/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliL/fliH/flgC
+double_vs_control_down	GO:0071973	bacterial-type flagellum-dependent cell motility	37/233	67/2398	1.74893694434131e-21	2.03926047710197e-19	37	fliG/dosC/fliK/flgH/fliI/flgL/fliD/motB/fliS/fliM/flhA/fliF/cheZ/motA/fliC/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliJ/flgA/flgI/fliP/flhB/fliA/cheY/flgE/fliO/fliN/fliZ/fliT/fliL/fliH/flgC
+double_vs_control_down	GO:0040011	locomotion	33/233	54/2398	3.8272311631838e-21	3.45372697382788e-19	33	fliG/dosC/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/trg/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliZ/fliL/fliH/flgC
+double_vs_control_down	GO:0009605	response to external stimulus	30/233	47/2398	4.50613094002125e-20	3.28384292254048e-18	30	fliG/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/iscS/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliL/fliH/flgC
+double_vs_control_down	GO:0044781	bacterial-type flagellum organization	19/233	31/2398	1.41183360737663e-12	9.14554436778414e-11	19	fliG/fliK/flgK/fliI/fliS/flhA/fliE/fliJ/flgA/fliP/flhB/fliA/flgN/flhD/flhE/flgM/fliO/fliT/fliH
+double_vs_control_down	GO:0044780	bacterial-type flagellum assembly	14/233	26/2398	1.53622898458572e-08	8.14201361830433e-07	14	fliG/fliK/flgK/fliI/fliS/flhA/fliE/flgA/fliP/flhB/fliA/flgN/flhD/fliT
+double_vs_control_down	GO:0140694	membraneless organelle assembly	24/233	78/2398	1.07475773621823e-07	4.47559828725163e-06	24	fliG/fliK/flgK/rpsB/fliI/rplB/rimM/rplT/rpsN/fliS/flhA/deaD/fliE/flgA/fliP/rplP/flhB/fliA/flgN/yhbY/flhD/rpsQ/rpmG/fliT
+double_vs_control_down	GO:0002181	cytoplasmic translation	19/233	58/2398	8.42531693380154e-07	3.06997485775394e-05	19	rplJ/rplO/rpsB/mnmG/rplB/rplT/rpsN/rpsM/rpsI/rpsK/rpmE/yciH/rplP/ykgM/rplN/rpsQ/rpsL/rplU/rpmG
+double_vs_control_down	GO:0042221	response to chemical	52/233	315/2398	3.1853586457735e-05	0.00103170227249219	52	zntA/tolA/fliG/aer/zinT/fliI/paaY/efeO/modA/cheA/cheR/cheB/tap/motB/thrS/fliM/flhA/tar/mdtK/cheZ/motA/trg/fliE/tpx/tsr/flgG/alaA/flgF/lysP/efeB/flgB/fliJ/fliP/znuC/flhB/cheY/sbmA/yqhA/ylaC/rpsQ/rpsL/cheW/borD/rpmG/fliO/fliN/bhsA/fliL/fliH/flgC/punC/emrD
+double_vs_control_down	GO:0009306	protein secretion	7/233	14/2398	0.000141533253059593	0.003929232692083	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_control_down	GO:0035592	establishment of protein localization to extracellular region	7/233	14/2398	0.000141533253059593	0.003929232692083	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_control_down	GO:0071692	protein localization to extracellular region	7/233	14/2398	0.000141533253059593	0.003929232692083	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_control_down	GO:0040012	regulation of locomotion	9/233	24/2398	0.000234899944378006	0.00622484852601715	9	dosC/cheA/cheZ/ycgR/tsr/pdeH/cheY/fliN/fliZ
+double_vs_control_down	GO:0032940	secretion by cell	7/233	16/2398	0.000397582834059424	0.00965794967736017	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_control_down	GO:0046903	secretion	7/233	16/2398	0.000397582834059424	0.00965794967736017	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_control_down	GO:1902021	regulation of bacterial-type flagellum-dependent cell motility	8/233	22/2398	0.000674390927190816	0.0148366911077783	8	dosC/cheZ/ycgR/tsr/pdeH/cheY/fliN/fliZ
+double_vs_control_down	GO:0015031	protein transport	14/233	57/2398	0.000766969583951286	0.0159694024087	14	tolA/fliI/ompF/flhA/mdtK/tolR/dtpB/dtpA/fliJ/fliP/flhB/sbmA/fliO/fliH
+double_vs_half_up	GO:0070887	cellular response to chemical stimulus	18/91	124/2398	4.01266160602839e-07	0.000165722924328973	18	mgtA/treA/yggE/ccp/katG/fhuE/hmp/yhbO/proX/argT/kdpD/feaB/ydeI/gabD/mntH/proV/ycfJ/proW
+double_vs_half_up	GO:0006979	response to oxidative stress	14/91	85/2398	1.97470504142124e-06	0.000362706016212459	14	yggE/putA/ccp/katG/acnA/fumC/yhbO/sufD/sufE/ydeI/yaaA/sufA/mntH/ycfJ
+double_vs_half_up	GO:0006970	response to osmotic stress	9/91	34/2398	2.63466839863772e-06	0.000362706016212459	9	treA/otsA/osmY/betB/proX/betA/otsB/proV/proW
+double_vs_half_up	GO:0170041	non-proteinogenic amino acid metabolic process	7/91	22/2398	9.64072054253989e-06	0.000995404396017243	7	metE/dadA/astC/gabT/dadX/aldA/gabD
+double_vs_half_up	GO:0170044	non-proteinogenic amino acid catabolic process	5/91	11/2398	2.72120081533723e-05	0.00218620508043585	5	dadA/astC/gabT/aldA/gabD
+double_vs_half_up	GO:0046395	carboxylic acid catabolic process	15/91	129/2398	6.70982908243344e-05	0.00363438512422564	15	putA/dadA/fadJ/astA/uxaC/uxaA/fadI/astC/gabT/acs/dadX/aldA/kduD/feaB/gabD
+double_vs_half_up	GO:0016226	iron-sulfur cluster assembly	6/91	23/2398	0.000151741239596499	0.0052224276627795	6	sufS/sufD/sufB/sufE/sufC/sufA
+double_vs_half_up	GO:0006099	tricarboxylic acid cycle	6/91	25/2398	0.000250334004323357	0.00795291875273433	6	mdh/acnA/aceA/fumC/gltA/aceB
+double_vs_half_up	GO:0042221	response to chemical	24/91	315/2398	0.000417203173229317	0.0123074936102649	24	mgtA/treA/yggE/ccp/mglB/katG/fhuE/dppA/hmp/yhbO/proX/argT/acs/kdpD/rcnB/feaB/ydeI/yaaA/rbsB/gabD/mntH/proV/ycfJ/proW
+double_vs_half_up	GO:0089718	amino acid import across plasma membrane	6/91	29/2398	0.000593825162830985	0.0156607023223877	6	proX/gltI/argT/proV/proW/gltJ
+double_vs_half_up	GO:0044282	small molecule catabolic process	17/91	208/2398	0.00159912043335322	0.0388492199396989	17	putA/dadA/fadJ/astA/uxaC/uxaA/yhbO/fadI/fucI/astC/gabT/acs/dadX/aldA/kduD/feaB/gabD
+double_vs_half_down	GO:0006935	chemotaxis	29/92	35/2398	9.95767327672429e-38	1.64301609065951e-35	29	fliG/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliL/fliH/flgC
+double_vs_half_down	GO:0071973	bacterial-type flagellum-dependent cell motility	36/92	67/2398	2.77511965447385e-36	1.52631580996062e-34	36	fliG/fliK/flgH/fliI/flgL/fliD/motB/fliS/fliM/flhA/fliF/cheZ/motA/fliC/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliJ/flgA/flgI/fliP/flhB/fliA/cheY/flgE/fliO/fliN/fliZ/fliT/fliL/fliH/flgC
+double_vs_half_down	GO:0040011	locomotion	32/92	54/2398	5.796275371972e-34	2.73252981821537e-32	32	fliG/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/trg/fliE/ycgR/tsr/flgG/flgF/pdeH/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliZ/fliL/fliH/flgC
+double_vs_half_down	GO:0009605	response to external stimulus	29/92	47/2398	2.04765937626034e-31	8.44659492707388e-30	29	fliG/aer/fliI/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/trg/fliE/tsr/flgG/flgF/flgB/fliJ/fliP/flhB/cheY/cheW/fliO/fliN/fliL/fliH/flgC
+double_vs_half_down	GO:0044781	bacterial-type flagellum organization	20/92	31/2398	3.41203882005217e-22	1.2510809006858e-20	20	fliG/fliK/flgK/fliI/fliS/flhA/fliE/fliJ/flgA/fliP/flhB/fliA/flgN/flhD/flhE/flgM/fliO/flhC/fliT/fliH
+double_vs_half_down	GO:0044780	bacterial-type flagellum assembly	15/92	26/2398	9.88496198143986e-16	2.96548859443196e-14	15	fliG/fliK/flgK/fliI/fliS/flhA/fliE/flgA/fliP/flhB/fliA/flgN/flhD/flhC/fliT
+double_vs_half_down	GO:0042221	response to chemical	38/92	315/2398	5.73508249130552e-12	1.45582863240832e-10	38	fliG/aer/fliI/efeO/cheA/cheR/cheB/tap/motB/fliM/flhA/tar/cheZ/motA/fepC/trg/fliE/tsr/flgG/alaA/flgF/efeB/flgB/fliJ/fliP/flhB/cheY/yqhA/rpsQ/rpsL/cheW/borD/fliO/fliN/fliL/fliH/flgC/emrD
+double_vs_half_down	GO:0140694	membraneless organelle assembly	17/92	78/2398	1.80922691352548e-09	3.73153050914631e-08	17	fliG/fliK/flgK/fliI/rplT/fliS/flhA/fliE/flgA/fliP/flhB/fliA/flgN/flhD/rpsQ/flhC/fliT
+double_vs_half_down	GO:0009306	protein secretion	7/92	14/2398	2.68749414096783e-07	4.43436533259692e-06	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:0035592	establishment of protein localization to extracellular region	7/92	14/2398	2.68749414096783e-07	4.43436533259692e-06	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:0071692	protein localization to extracellular region	7/92	14/2398	2.68749414096783e-07	4.43436533259692e-06	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:0032940	secretion by cell	7/92	16/2398	8.41027531172447e-07	1.26154129675867e-05	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:0046903	secretion	7/92	16/2398	8.41027531172447e-07	1.26154129675867e-05	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:0040012	regulation of locomotion	8/92	24/2398	1.53726025703906e-06	2.20563428183866e-05	8	cheA/cheZ/ycgR/tsr/pdeH/cheY/fliN/fliZ
+double_vs_half_down	GO:0071806	protein transmembrane transport	7/92	22/2398	1.03760148476604e-05	0.000136963395989117	7	fliI/flhA/fliJ/fliP/flhB/fliO/fliH
+double_vs_half_down	GO:1902021	regulation of bacterial-type flagellum-dependent cell motility	7/92	22/2398	1.03760148476604e-05	0.000136963395989117	7	cheZ/ycgR/tsr/pdeH/cheY/fliN/fliZ
+double_vs_half_down	GO:1900190	regulation of single-species biofilm formation	6/92	21/2398	9.22890440648108e-05	0.00108769230504956	6	rdcB/rdcA/pdeH/dosP/bssS/csgD
+double_vs_half_down	GO:0036211	protein modification process	5/92	21/2398	0.000931544520138807	0.010600334194683	5	cheR/cheB/tar/cheY/cheW
+double_vs_half_down	GO:0007165	signal transduction	9/92	76/2398	0.00206891793575783	0.0220239651225833	9	aer/cheA/cheB/tap/tar/trg/tsr/cheY/cheW
+double_vs_half_down	GO:0050794	regulation of cellular process	29/92	461/2398	0.00280263216171027	0.0289021441676372	29	aer/rdcB/cheA/cheB/rplT/tap/tar/rdcA/adiY/cheZ/trg/ycgR/tsr/pdeH/yacG/dosP/fliA/cheY/flhD/rpsL/cheW/flgM/bssS/ybaQ/fliN/fliZ/flhC/fliT/csgD
+double_vs_half_down	GO:0007154	cell communication	9/92	82/2398	0.00351849610009441	0.0322528809175321	9	aer/cheA/cheB/tap/tar/trg/tsr/cheY/cheW
+double_vs_half_down	GO:0023052	signaling	9/92	82/2398	0.00351849610009441	0.0322528809175321	9	aer/cheA/cheB/tap/tar/trg/tsr/cheY/cheW

@@ -24,6 +24,11 @@ library(pheatmap)
 set.seed(73)
 ```
 
+```{r}
+dir.create("figures", showWarnings = FALSE)
+dir.create("results", showWarnings = FALSE)
+```
+
 ## Loading and filtering the data
 
 ```{r}
@@ -1170,7 +1175,61 @@ go_all %>%
 ```
 
 
+```{r}
+go_export = go_all %>%
+  select(seznam, ID, Description, GeneRatio, BgRatio, pvalue, p.adjust, Count, geneID)
 
+write.table(go_export, "results/obohaceni_GO.tsv",
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+dim(go_export)
+```
+
+```{r}
+go_plot_data = go_all %>%
+  group_by(seznam) %>%
+  slice_min(p.adjust, n = 6, with_ties = FALSE) %>%
+  ungroup() %>%
+  mutate(
+    podil = Count / as.numeric(sub(".*/", "", GeneRatio)),
+    smer = ifelse(grepl("_up$", seznam), "zvýšené", "snížené"),
+    kontrast = case_when(
+      grepl("^half_vs_control", seznam)   ~ "1/2 MBIC vs. kontrola",
+      grepl("^double_vs_control", seznam) ~ "2× MBIC vs. kontrola",
+      grepl("^double_vs_half", seznam)    ~ "2× MBIC vs. 1/2 MBIC"
+    )
+  )
+
+go_plot_data$kontrast = factor(go_plot_data$kontrast,
+                               levels = c("1/2 MBIC vs. kontrola",
+                                          "2× MBIC vs. kontrola",
+                                          "2× MBIC vs. 1/2 MBIC"))
+go_plot_data$smer = factor(go_plot_data$smer, levels = c("zvýšené", "snížené"))
+
+head(go_plot_data, 5) %>% select(kontrast, smer, Description, podil, Count, p.adjust) %>% knitr::kable(digits = 5)
+```
+
+```{r}
+#| fig-width: 11
+#| fig-height: 9
+
+plot_go = ggplot(go_plot_data, aes(x = podil, y = reorder(Description, podil))) +
+  geom_point(aes(size = Count, color = p.adjust)) +
+  facet_grid(kontrast ~ smer, scales = "free_y", space = "free_y") +
+  scale_color_gradient(low = "#ec4647", high = "#257de0", name = "upravená\np-hodnota") +
+  scale_size_continuous(name = "počet genů") +
+  labs(x = "Podíl genů seznamu patřících do termínu", y = NULL) +
+  theme_minimal() +
+  theme(strip.text.y = element_text(angle = 0))
+
+plot_go
+
+ggsave("figures/obohaceni_GO.png", plot_go, width = 11, height = 9, dpi = 300)
+```
+
+```{r}
+head(unique(report_clean$Protein.Names), 20)
+```
 
 
 # Verze softwaru
@@ -1181,4 +1240,8 @@ packageVersion("arrow")
 packageVersion("dplyr")
 packageVersion("tidyr")
 sessionInfo()
+```
+
+```{r}
+packageVersion("knitr")
 ```
